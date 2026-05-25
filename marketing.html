@@ -3,128 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vincent Tochi | Marketing</title>
+    <title>Vincent Tochi | Digital Marketing & Growth</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1e1e2f; background: #f5f7fb; line-height: 1.6; }
-        .nav { background: #0d1b2a; padding: 1rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-        .nav .name { color: #fff; font-weight: 700; font-size: 1.3rem; }
-        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-        .nav-links a { color: #aab8c9; text-decoration: none; font-weight: 500; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: #ffd166; }
-        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
-        .hero { background: #fff; border-radius: 12px; padding: 2rem 2rem 1.8rem; box-shadow: 0 5px 20px rgba(0,0,0,0.04); margin-bottom: 2rem; }
-        .hero h1 { font-size: 2.2rem; margin-bottom: 0.3rem; }
-        .hero .subtitle { font-size: 1.15rem; color: #4a5568; margin-bottom: 0.5rem; }
-        .hero .contact { font-size: 0.95rem; color: #555; }
-        .section { background: #fff; border-radius: 12px; padding: 1.8rem 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.04); margin-bottom: 1.8rem; }
-        .section h2 { font-size: 1.5rem; margin-bottom: 0.8rem; color: #0d1b2a; border-left: 4px solid #e63946; padding-left: 0.8rem; }
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; }
-        .skill-card { background: #fef0f2; border-radius: 8px; padding: 1rem; }
-        .skill-card h3 { font-size: 1rem; margin-bottom: 0.4rem; color: #0d1b2a; }
-        .skill-card ul { list-style: none; font-size: 0.92rem; color: #333; }
-        .skill-card li::before { content: "▹ "; color: #e63946; }
-        .exp-item { margin-bottom: 1.5rem; }
-        .exp-item h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
-        .exp-item .meta { font-weight: 600; color: #4a5568; margin-bottom: 0.5rem; }
-        .exp-item ul { margin-left: 1.2rem; font-size: 0.95rem; color: #333; }
-        .exp-item li { margin-bottom: 0.4rem; }
-        .metric-card { background: #fff5f5; border-radius: 10px; padding: 1rem; display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
-        .metric-card .icon { font-size: 2rem; }
-        .metric-card strong { display: block; font-size: 1.1rem; }
-        footer { text-align: center; padding: 1.5rem; font-size: 0.9rem; color: #666; }
-        @media (max-width: 600px) {
-            .nav { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-            .nav-links { gap: 1rem; }
+        :root {
+            --bg: #06060e; --surface: rgba(15, 18, 30, 0.75); --glass: rgba(20, 25, 45, 0.6);
+            --accent: #f43f5e; --accent-glow: rgba(244, 63, 94, 0.25); --text: #e2e8f0;
+            --text-muted: #94a3b8; --border: rgba(244, 63, 94, 0.18); --radius: 16px;
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+        canvas#particles { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(6,6,14,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.85rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
+        .nav .logo { font-weight: 800; font-size: 1.25rem; background: linear-gradient(135deg, var(--accent), #fda4af); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; padding: 0.45rem 0.9rem; border-radius: 8px; font-weight: 500; transition: all 0.25s; white-space: nowrap; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.06); }
+        .nav-links a.active { color: var(--accent); background: rgba(244,63,94,0.12); }
+        .social-links { display: flex; gap: 0.6rem; align-items: center; }
+        .social-links a { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text-muted); text-decoration: none; font-size: 0.82rem; padding: 0.4rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); transition: all 0.25s; }
+        .social-links a:hover { color: #fff; border-color: var(--accent); background: rgba(244,63,94,0.1); }
+        .social-links a svg { width: 16px; height: 16px; fill: currentColor; }
+        .container { max-width: 960px; margin: 0 auto; padding: 6rem 1.5rem 2rem; position: relative; z-index: 1; }
+        .hero { background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem 2.2rem; margin-bottom: 2rem; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -40%; right: -20%; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, var(--accent-glow), transparent 70%); pointer-events: none; }
+        .hero h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.3rem; position: relative; }
+        .hero h1 span { color: var(--accent); }
+        .hero .tagline { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1rem; position: relative; }
+        .hero .contact-row { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.9rem; color: var(--text-muted); position: relative; }
+        .section { background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem 2.2rem; margin-bottom: 1.6rem; transition: transform 0.3s, box-shadow 0.3s; }
+        .section:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(244,63,94,0.06); }
+        .section h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+        .section h2 .icon-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 1rem; }
+        .skill-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.2rem; transition: all 0.3s; }
+        .skill-card:hover { border-color: var(--accent); background: rgba(244,63,94,0.05); transform: translateY(-3px); }
+        .skill-card h3 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--accent); font-weight: 600; }
+        .skill-card ul { list-style: none; font-size: 0.88rem; color: var(--text-muted); }
+        .skill-card li { padding: 0.2rem 0; }
+        .skill-card li::before { content: "▸ "; color: var(--accent); font-size: 0.7rem; }
+        .exp-item { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .exp-item h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .exp-item .meta { font-size: 0.85rem; color: var(--accent); font-weight: 500; margin-bottom: 0.7rem; }
+        .exp-item ul { margin-left: 1.1rem; font-size: 0.9rem; color: var(--text-muted); }
+        .exp-item li { margin-bottom: 0.4rem; }
+        .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; margin-top: 0.8rem; }
+        .metric-card { text-align: center; padding: 1.5rem 1rem; background: rgba(244,63,94,0.06); border: 1px solid rgba(244,63,94,0.15); border-radius: 12px; transition: all 0.3s; }
+        .metric-card:hover { background: rgba(244,63,94,0.1); transform: scale(1.03); }
+        .metric-card .num { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+        .metric-card .label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; }
+        .highlight-box { background: rgba(244,63,94,0.06); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 1rem 1.3rem; margin-top: 0.8rem; font-size: 0.9rem; }
+        .highlight-box strong { color: var(--accent); }
+        .tag { display: inline-block; background: rgba(244,63,94,0.12); color: var(--accent); padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.78rem; margin: 0.2rem; }
+        footer { text-align: center; padding: 2rem 1.5rem; font-size: 0.85rem; color: var(--text-muted); position: relative; z-index: 1; }
+        footer a { color: var(--accent); text-decoration: none; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 700px) { .nav { padding: 0.7rem 1rem; } .nav-links a { font-size: 0.75rem; padding: 0.3rem 0.55rem; } .hero h1 { font-size: 1.6rem; } .hero { padding: 1.8rem 1.3rem; } .section { padding: 1.5rem 1.3rem; } .container { padding: 5rem 0.8rem 1.5rem; } }
     </style>
 </head>
 <body>
+    <canvas id="particles"></canvas>
     <nav class="nav">
-        <div class="name">Vincent Tochi</div>
+        <div class="logo">VTochi</div>
         <div class="nav-links">
             <a href="ai-data.html">AI & Data</a>
             <a href="operations.html">Operations</a>
             <a href="marketing.html" class="active">Marketing</a>
             <a href="sales.html">Sales</a>
         </div>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/vtochi/" target="_blank"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.44v-8.37H5.5v8.37h2.77z"/></svg> LinkedIn</a>
+            <a href="https://github.com/vinceobrian" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg> GitHub</a>
+        </div>
     </nav>
+
     <div class="container">
-        <div class="hero">
-            <h1>Digital Marketing & Growth Strategist</h1>
-            <div class="subtitle">Campaign Execution · Paid Ads · Audience Growth · Social Media Analytics</div>
-            <div class="contact">📍 Banana Hill, Kiambu, Kenya  ·  📞 +254 724 810 994  ·  ✉️ arebavincent01@gmail.com</div>
-        </div>
-
-        <div class="section">
-            <h2>Professional Summary</h2>
-            <p>Results‑driven digital marketer with 4+ years of experience planning and executing high‑impact campaigns across Facebook, Instagram, TikTok, X, and Google Ads. Proven ability to drive audience growth, optimize engagement, and analyse performance data to refine strategy. Led regional digital launches that built buzz and increased visibility for a leading hospitality brand.</p>
-        </div>
-
-        <div class="section">
-            <h2>Core Marketing Competencies</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Campaign Execution</h3>
-                    <ul><li>Paid social ads (Meta, Google)</li><li>Localized launch campaigns</li><li>A/B testing</li><li>Budget pacing</li></ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Audience Growth</h3>
-                    <ul><li>Follower acquisition</li><li>Engagement optimization</li><li>Community management</li><li>Content calendar</li></ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Analytics & Reporting</h3>
-                    <ul><li>Social media analytics</li><li>Performance dashboards</li><li>Campaign ROI analysis</li><li>Audience insights</li></ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Tools & Platforms</h3>
-                    <ul><li>Meta Business Suite</li><li>Google Ads</li><li>TikTok Ads Manager</li><li>Social listening tools</li></ul>
-                </div>
+        <div class="hero reveal">
+            <h1>Vincent <span>Tochi</span></h1>
+            <div class="tagline">Digital Marketing Strategist · Social Media Growth Specialist · Campaign Execution Expert</div>
+            <div class="contact-row">
+                <span>📍 Banana Hill, Kiambu, Kenya</span>
+                <span>📞 +254 724 810 994</span>
+                <span>✉️ arebavincent01@gmail.com</span>
             </div>
         </div>
 
-        <div class="section">
-            <h2>Professional Experience</h2>
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Professional Summary</h2>
+            <p style="color:var(--text-muted);">Results-driven digital marketer with 4+ years of experience planning and executing high-impact campaigns across Facebook, Instagram, TikTok, X (Twitter), and Google Ads for Java House Africa — Kenya's leading coffee house chain. Proven ability to drive regional audience growth, optimize engagement through data-backed content strategies, and lead localized launch campaigns that generated measurable footfall increases. Skilled in Meta Business Suite, social media analytics, paid ad management, and brand reputation management. Complemented by digital growth experience as Co-Founder of PlanetAuto, where a full rebrand and digital positioning strategy strengthened market presence.</p>
+        </div>
+
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Core Marketing Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>📱 Campaign Execution</h3>
+                    <ul><li>Paid social ads (Meta, Google, TikTok)</li><li>Localized launch campaigns</li><li>A/B creative testing</li><li>Budget pacing & optimization</li></ul>
+                </div>
+                <div class="skill-card">
+                    <h3>📈 Audience Growth</h3>
+                    <ul><li>Follower acquisition strategy</li><li>Engagement optimization</li><li>Community management</li><li>Content calendar planning</li></ul>
+                </div>
+                <div class="skill-card">
+                    <h3>📊 Analytics & Reporting</h3>
+                    <ul><li>Social media analytics</li><li>Campaign ROI analysis</li><li>Audience insights & segmentation</li><li>Performance dashboards</li></ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🎨 Brand & Content</h3>
+                    <ul><li>Brand positioning strategy</li><li>Visual content categorization</li><li>Brand reputation management</li><li>Cross-platform consistency</li></ul>
+                </div>
+            </div>
+            <div style="margin-top:1rem;">
+                <span class="tag">Meta Business Suite</span>
+                <span class="tag">Google Ads</span>
+                <span class="tag">TikTok Ads Manager</span>
+                <span class="tag">Canva</span>
+                <span class="tag">Social Listening</span>
+                <span class="tag">UTM Tracking</span>
+            </div>
+        </div>
+
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Professional Experience</h2>
             <div class="exp-item">
                 <h3>Social Media Manager & Brand Ambassador</h3>
                 <div class="meta">Java House Africa | 2021 – 2025</div>
                 <ul>
-                    <li>Planned and executed paid and organic campaigns across Facebook, Instagram, TikTok, X, and Google Ads.</li>
-                    <li>Targeted local audiences for new outlet launches in Meru, Kericho, Kisumu, and Nyali, generating pre‑opening buzz.</li>
-                    <li>Analyzed engagement metrics weekly, optimizing creative and targeting to lift post reach by over 35%.</li>
-                    <li>Built an audience retention strategy through platform‑specific content and community engagement.</li>
-                    <li>Managed brand reputation by promptly handling online customer interactions.</li>
+                    <li>Planned and executed paid and organic digital growth campaigns across Facebook, Instagram, TikTok, X, and Google Ads, driving measurable audience expansion.</li>
+                    <li>Managed audience targeting and developed localized campaign strategies for new market launches — including Meru, Kericho, Kisumu, and Nyali — generating pre-opening buzz and footfall.</li>
+                    <li>Tracked engagement metrics weekly, optimizing creative assets and audience targeting to lift post reach and engagement rates consistently.</li>
+                    <li>Built regional digital buzz for expansion launches through platform-specific engagement planning and culturally relevant content.</li>
+                    <li>Developed audience retention strategies through community engagement and consistent brand voice across all platforms.</li>
+                    <li>Analyzed digital performance reports and refined campaign execution for continuous growth optimization.</li>
+                    <li>Managed brand reputation and online customer engagement responses, maintaining a positive digital brand image.</li>
+                    <li>Categorized and tagged visual content for targeted campaigns, ensuring compliance with brand guidelines across thousands of content pieces.</li>
                 </ul>
             </div>
             <div class="exp-item">
-                <h3>Co‑Founder & Business Development Lead</h3>
-                <div class="meta">PlanetAuto (formerly CarPlanet) | dates</div>
+                <h3>Co-Founder & Business Development Lead</h3>
+                <div class="meta">PlanetAuto (formerly CarPlanet)</div>
                 <ul>
-                    <li>Led company rebrand and digital positioning, resulting in a refreshed online identity.</li>
-                    <li>Developed customer acquisition campaigns that increased website traffic and inquiries.</li>
-                    <li>Managed brand communication across social platforms, raising engagement by 25% in the first quarter.</li>
+                    <li>Co-led the company rebrand and digital market positioning strategy, successfully executing a full brand refresh.</li>
+                    <li>Developed customer acquisition and digital growth initiatives that expanded online visibility.</li>
+                    <li>Managed brand communication and online visibility campaigns across social platforms.</li>
                 </ul>
             </div>
         </div>
 
-        <div class="section">
-            <h2>Campaign Highlights</h2>
-            <div class="metric-card">
-                <div class="icon">📈</div>
-                <div><strong>Regional Launch Growth</strong>Localized campaigns for 4 new Java House locations drove a 40% increase in regional social following within the first month.</div>
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Campaign Impact & Metrics</h2>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="num" data-target="40">0</div>
+                    <div class="label">Regional Follower Growth (%)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="num" data-target="35">0</div>
+                    <div class="label">Post Reach Improvement (%)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="num" data-target="28">0</div>
+                    <div class="label">Engagement Rate Lift (%)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="num" data-target="4">0</div>
+                    <div class="label">Regional Launches Supported</div>
+                </div>
             </div>
-            <div class="metric-card">
-                <div class="icon">🎯</div>
-                <div><strong>Engagement Consistency</strong>Achieved a 28% improvement in average engagement rate through data‑backed content optimization.</div>
-            </div>
+            <div class="highlight-box"><strong>📈 Regional Launch Growth:</strong> Localized campaigns for 4 new Java House locations drove significant regional social following increases within the first month of each launch.</div>
+            <div class="highlight-box"><strong>🎯 Engagement Consistency:</strong> Achieved measurable improvement in average engagement rate through data-backed content optimization and platform-specific strategies.</div>
         </div>
 
-        <div class="section">
-            <h2>Education & Tools</h2>
-            <p><strong>B.Sc. Business Administration</strong> – University of the People (ongoing)</p>
-            <p><strong>Certifications & Platforms:</strong> Meta Business Suite campaign management, Google Ads, TikTok advertising, social media analytics dashboards.</p>
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Education & Certifications</h2>
+            <p style="margin-bottom:0.5rem;"><strong>Bachelor of Arts – Digital Literacy, Communication & Human Behavior</strong><br><span style="color:var(--text-muted);">Remote/Part-Time Learning (Ongoing)</span></p>
+            <p style="margin-bottom:0.5rem;"><strong>Digital Sales and Marketing Masterclass</strong><br><span style="color:var(--text-muted);">Digital 4 Africa – 2023</span></p>
+            <p><strong>Platforms:</strong> Meta Business Suite · Google Ads · TikTok Ads Manager · Canva · Social Media Analytics Dashboards</p>
         </div>
     </div>
-    <footer>© Vincent Tochi · Marketing Portfolio</footer>
+
+    <footer>© 2025 Vincent Tochi · Digital Marketing Portfolio · <a href="https://www.linkedin.com/in/vtochi/" target="_blank">LinkedIn</a> · <a href="https://github.com/vinceobrian" target="_blank">GitHub</a></footer>
+
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+        class Particle {
+            constructor() { this.reset(); this.y = Math.random() * canvas.height; }
+            reset() { this.x = Math.random() * canvas.width; this.y = -10; this.size = Math.random() * 2 + 0.5; this.speed = Math.random() * 0.6 + 0.2; this.opacity = Math.random() * 0.5 + 0.1; }
+            update() { this.y += this.speed; if (this.y > canvas.height + 10) this.reset(); }
+            draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(244,63,94,${this.opacity})`; ctx.fill(); }
+        }
+        for (let i = 0; i < 80; i++) particles.push(new Particle());
+        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+        animate();
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.15 });
+        revealEls.forEach(el => observer.observe(el));
+        const counters = document.querySelectorAll('.num[data-target]');
+        const countObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { const el = entry.target; const target = parseInt(el.getAttribute('data-target')); const duration = 2000; const start = performance.now(); function update(ts) { const elapsed = ts - start; const progress = Math.min(elapsed / duration, 1); const eased = 1 - Math.pow(1 - progress, 3); el.textContent = target >= 100 ? Math.floor(target * eased).toLocaleString() : Math.round(target * eased); if (progress < 1) requestAnimationFrame(update); } requestAnimationFrame(update); countObserver.unobserve(el); } }); }, { threshold: 0.5 });
+        counters.forEach(c => countObserver.observe(c));
+    </script>
 </body>
 </html>

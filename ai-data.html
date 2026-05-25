@@ -3,127 +3,364 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vincent Tochi | AI & Data</title>
+    <title>Vincent Tochi | AI & Data Operations</title>
     <style>
+        :root {
+            --bg: #06060e;
+            --surface: rgba(15, 18, 30, 0.75);
+            --glass: rgba(20, 25, 45, 0.6);
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.25);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: rgba(6, 182, 212, 0.18);
+            --radius: 16px;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1e1e2f; background: #f5f7fb; line-height: 1.6; }
-        .nav { background: #0d1b2a; padding: 1rem 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-        .nav .name { color: #fff; font-weight: 700; font-size: 1.3rem; }
-        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-        .nav-links a { color: #aab8c9; text-decoration: none; font-weight: 500; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: #ffd166; }
-        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
-        .hero { background: #fff; border-radius: 12px; padding: 2rem 2rem 1.8rem; box-shadow: 0 5px 20px rgba(0,0,0,0.04); margin-bottom: 2rem; }
-        .hero h1 { font-size: 2.2rem; margin-bottom: 0.3rem; }
-        .hero .subtitle { font-size: 1.15rem; color: #4a5568; margin-bottom: 0.5rem; }
-        .hero .contact { font-size: 0.95rem; color: #555; }
-        .section { background: #fff; border-radius: 12px; padding: 1.8rem 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.04); margin-bottom: 1.8rem; }
-        .section h2 { font-size: 1.5rem; margin-bottom: 0.8rem; color: #0d1b2a; border-left: 4px solid #ffb347; padding-left: 0.8rem; }
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; }
-        .skill-card { background: #f0f4ff; border-radius: 8px; padding: 1rem; }
-        .skill-card h3 { font-size: 1rem; margin-bottom: 0.4rem; color: #0d1b2a; }
-        .skill-card ul { list-style: none; font-size: 0.92rem; color: #333; }
-        .skill-card li::before { content: "▹ "; color: #ffb347; }
-        .exp-item { margin-bottom: 1.5rem; }
-        .exp-item h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
-        .exp-item .meta { font-weight: 600; color: #4a5568; margin-bottom: 0.5rem; }
-        .exp-item ul { margin-left: 1.2rem; font-size: 0.95rem; color: #333; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        canvas#particles { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(6, 6, 14, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.85rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.6rem;
+        }
+        .nav .logo {
+            font-weight: 800; font-size: 1.25rem;
+            background: linear-gradient(135deg, var(--accent), #67e8f9);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+            padding: 0.45rem 0.9rem; border-radius: 8px; font-weight: 500;
+            transition: all 0.25s; white-space: nowrap;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff; background: rgba(255, 255, 255, 0.06);
+        }
+        .nav-links a.active { color: var(--accent); background: rgba(6, 182, 212, 0.12); }
+        .social-links { display: flex; gap: 0.6rem; align-items: center; }
+        .social-links a {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            color: var(--text-muted); text-decoration: none; font-size: 0.82rem;
+            padding: 0.4rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.25s;
+        }
+        .social-links a:hover { color: #fff; border-color: var(--accent); background: rgba(6,182,212,0.1); }
+        .social-links a svg { width: 16px; height: 16px; fill: currentColor; }
+
+        .container { max-width: 960px; margin: 0 auto; padding: 6rem 1.5rem 2rem; position: relative; z-index: 1; }
+        .hero {
+            background: var(--glass); backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 2.5rem 2.2rem; margin-bottom: 2rem; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -40%; right: -20%;
+            width: 320px; height: 320px; border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+            pointer-events: none;
+        }
+        .hero h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.3rem; position: relative; }
+        .hero h1 span { color: var(--accent); }
+        .hero .tagline { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1rem; position: relative; }
+        .hero .contact-row { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.9rem; color: var(--text-muted); position: relative; }
+        .hero .contact-row svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 0.25rem; }
+
+        .section {
+            background: var(--glass); backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 2rem 2.2rem; margin-bottom: 1.6rem; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(6,182,212,0.06); }
+        .section h2 {
+            font-size: 1.35rem; font-weight: 700; margin-bottom: 1.2rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        .section h2 .icon-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px; padding: 1.2rem; transition: all 0.3s;
+        }
+        .skill-card:hover { border-color: var(--accent); background: rgba(6,182,212,0.05); transform: translateY(-3px); }
+        .skill-card h3 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--accent); font-weight: 600; }
+        .skill-card ul { list-style: none; font-size: 0.88rem; color: var(--text-muted); }
+        .skill-card li { padding: 0.2rem 0; }
+        .skill-card li::before { content: "▸ "; color: var(--accent); font-size: 0.7rem; }
+
+        .exp-item { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .exp-item h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .exp-item .meta { font-size: 0.85rem; color: var(--accent); font-weight: 500; margin-bottom: 0.7rem; }
+        .exp-item ul { margin-left: 1.1rem; font-size: 0.9rem; color: var(--text-muted); }
         .exp-item li { margin-bottom: 0.4rem; }
-        .project { background: #fefaf3; border-radius: 8px; padding: 1.2rem; margin-top: 1rem; }
-        .project h4 { margin-bottom: 0.3rem; }
-        footer { text-align: center; padding: 1.5rem; font-size: 0.9rem; color: #666; }
-        @media (max-width: 600px) {
-            .nav { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-            .nav-links { gap: 1rem; }
+
+        .metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 0.8rem; }
+        .metric-card {
+            text-align: center; padding: 1.5rem 1rem;
+            background: rgba(6,182,212,0.06); border: 1px solid rgba(6,182,212,0.15);
+            border-radius: 12px; transition: all 0.3s;
+        }
+        .metric-card:hover { background: rgba(6,182,212,0.1); transform: scale(1.03); }
+        .metric-card .num { font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+        .metric-card .label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+        .project-card {
+            background: rgba(6,182,212,0.05); border: 1px solid rgba(6,182,212,0.12);
+            border-radius: 12px; padding: 1.3rem; margin-bottom: 0.8rem;
+        }
+        .project-card h4 { font-weight: 600; margin-bottom: 0.3rem; }
+        .project-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+        .tag { display: inline-block; background: rgba(6,182,212,0.12); color: var(--accent); padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.78rem; margin: 0.2rem; }
+
+        footer { text-align: center; padding: 2rem 1.5rem; font-size: 0.85rem; color: var(--text-muted); position: relative; z-index: 1; }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 700px) {
+            .nav { padding: 0.7rem 1rem; }
+            .nav-links a { font-size: 0.75rem; padding: 0.3rem 0.55rem; }
+            .hero h1 { font-size: 1.6rem; }
+            .hero { padding: 1.8rem 1.3rem; }
+            .section { padding: 1.5rem 1.3rem; }
+            .container { padding: 5rem 0.8rem 1.5rem; }
         }
     </style>
 </head>
 <body>
+    <canvas id="particles"></canvas>
     <nav class="nav">
-        <div class="name">Vincent Tochi</div>
+        <div class="logo">VTochi</div>
         <div class="nav-links">
             <a href="ai-data.html" class="active">AI & Data</a>
             <a href="operations.html">Operations</a>
             <a href="marketing.html">Marketing</a>
             <a href="sales.html">Sales</a>
         </div>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/vtochi/" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.44v-8.37H5.5v8.37h2.77z"/></svg>
+                LinkedIn
+            </a>
+            <a href="https://github.com/vinceobrian" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
+                GitHub
+            </a>
+        </div>
     </nav>
+
     <div class="container">
-        <div class="hero">
-            <h1>AI & Data Operations Specialist</h1>
-            <div class="subtitle">Annotation · Quality Assurance · Analytical Review · Pattern Recognition</div>
-            <div class="contact">📍 Banana Hill, Kiambu, Kenya  ·  📞 +254 724 810 994  ·  ✉️ arebavincent01@gmail.com</div>
-        </div>
-
-        <div class="section">
-            <h2>Professional Summary</h2>
-            <p>Detail‑oriented AI data and analytics professional with hands‑on experience in data annotation, quality assurance, content review, and structured reporting. Skilled in pattern recognition, accuracy verification, and workflow compliance. Adept at translating raw data into actionable quality insights across technology platforms, supported by operational analysis and cross‑functional coordination.</p>
-        </div>
-
-        <div class="section">
-            <h2>Core AI & Data Competencies</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Annotation & Evaluation</h3>
-                    <ul><li>AI data annotation</li><li>Quality control review</li><li>Dataset evaluation</li><li>Annotation accuracy</li></ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Analytical Review</h3>
-                    <ul><li>Pattern recognition</li><li>Anomaly detection</li><li>Data validation</li><li>Root‑cause analysis</li></ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Reporting & Documentation</h3>
-                    <ul><li>Structured reporting</li><li>Performance dashboards</li><li>Workflow compliance logs</li><li>Accuracy documentation</li></ul>
-                </div>
-                <div class="skill-card">
-                    <h3>Process & Tools</h3>
-                    <ul><li>AI review platforms</li><li>Data reporting tools</li><li>Google Workspace</li><li>CRM & collab tools</li></ul>
-                </div>
+        <!-- HERO -->
+        <div class="hero reveal">
+            <h1>Vincent <span>Tochi</span></h1>
+            <div class="tagline">AI Data Annotation Specialist · Quality Assurance Analyst · Data Reviewer</div>
+            <div class="contact-row">
+                <span>📍 Banana Hill, Kiambu, Kenya</span>
+                <span>📞 +254 724 810 994</span>
+                <span>✉️ arebavincent01@gmail.com</span>
             </div>
         </div>
 
-        <div class="section">
-            <h2>Professional Experience</h2>
+        <!-- PROFESSIONAL SUMMARY -->
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Professional Summary</h2>
+            <p style="color:var(--text-muted);">Detail-oriented AI data specialist with hands-on experience in image verification, data labeling, quality assurance, and analytical review. Verified and annotated thousands of images across short-term freelance projects while maintaining high consistency and accuracy. Skilled in pattern recognition, anomaly detection, structured reporting, and adherence to complex annotation guidelines. Proven ability to work with web-based annotation tools, interpret visual and text data, and participate in continuous feedback loops for quality improvement. Complemented by operational data analysis experience at Uber and content categorization at Java House Africa.</p>
+        </div>
+
+        <!-- CORE COMPETENCIES -->
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Core AI & Data Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🧠 Annotation & Labeling</h3>
+                    <ul><li>Image verification & tagging</li><li>Text & visual data labeling</li><li>Bounding box annotation</li><li>Dataset curation</li></ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🔍 Quality Assurance</h3>
+                    <ul><li>Accuracy verification</li><li>Inter-annotator agreement</li><li>Golden set benchmarking</li><li>Error detection & flagging</li></ul>
+                </div>
+                <div class="skill-card">
+                    <h3>📊 Analytical Review</h3>
+                    <ul><li>Pattern recognition</li><li>Anomaly detection</li><li>Root-cause analysis</li><li>Feedback loop participation</li></ul>
+                </div>
+                <div class="skill-card">
+                    <h3>📋 Reporting & Compliance</h3>
+                    <ul><li>Structured documentation</li><li>QC scorecards (Precision, Recall, F1)</li><li>Workflow compliance monitoring</li><li>Guideline adherence</li></ul>
+                </div>
+            </div>
+            <div style="margin-top:1rem;">
+                <span class="tag">AI Review Platforms</span>
+                <span class="tag">Web-based Annotation Tools</span>
+                <span class="tag">Google Workspace</span>
+                <span class="tag">CRM Systems</span>
+                <span class="tag">Python</span>
+                <span class="tag">Data Reporting Tools</span>
+            </div>
+        </div>
+
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Professional Experience</h2>
+
             <div class="exp-item">
-                <h3>Field Coordinator</h3>
+                <h3>Image Verification & Labeling Specialist</h3>
+                <div class="meta">Various Short-Term AI Data Projects | Jan 2024 – Present</div>
+                <ul>
+                    <li>Annotated and verified thousands of images for accuracy, relevance, and quality control across multiple annotation platforms.</li>
+                    <li>Applied structured labeling instructions within web-based tools, consistently maintaining high inter-annotator agreement scores.</li>
+                    <li>Participated in feedback loops to refine annotation quality, contributing to a measurable improvement in dataset accuracy over successive batches.</li>
+                    <li>Identified and flagged edge cases and labeling inconsistencies, reducing downstream model training errors.</li>
+                    <li>Managed high-throughput labeling tasks — including validation, tagging, and short-form content categorization — while meeting daily quality benchmarks.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <h3>Field Coordinator (Data Quality Focus)</h3>
                 <div class="meta">Digital Divide Data | 2025 – Present</div>
                 <ul>
-                    <li>Monitored field data quality against project standards, catching inconsistencies early through pattern review.</li>
-                    <li>Conducted analytical reporting to identify workflow bottlenecks and recommended corrective actions.</li>
-                    <li>Documented quality control processes and maintained structured accuracy reports.</li>
+                    <li>Monitored field data quality against project-defined standards, conducting analytical reporting to identify workflow bottlenecks.</li>
+                    <li>Documented quality control processes and maintained structured accuracy reports across distributed field operations.</li>
                     <li>Liaised between field teams and management to ensure data integrity and timely issue resolution.</li>
                 </ul>
             </div>
+
             <div class="exp-item">
-                <h3>Operations Associate (Data & Quality Focus)</h3>
+                <h3>Operations Associate (Data & Metrics Analysis)</h3>
                 <div class="meta">Uber | 2025 – Present</div>
                 <ul>
-                    <li>Analyzed platform metrics to detect service quality trends and anomalies (pattern recognition).</li>
-                    <li>Prepared operational reports that drove data‑backed decisions on process improvements.</li>
-                    <li>Investigated workflow inefficiencies through data analysis and recommended optimization.</li>
-                    <li>Escalated high‑impact quality issues with structured, actionable insights.</li>
+                    <li>Analyzed platform operational metrics to detect service quality trends and anomalies using pattern recognition techniques.</li>
+                    <li>Prepared operational reports that drove data-backed decisions on process improvements and quality interventions.</li>
+                    <li>Investigated workflow inefficiencies through data analysis, flagging inconsistencies for cross-functional review.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <h3>Social Media Content Labeling & Categorization</h3>
+                <div class="meta">Java House Africa Digital Campaigns | 2021 – 2023</div>
+                <ul>
+                    <li>Categorized and tagged visual content for targeted digital campaigns, ensuring compliance with brand guidelines.</li>
+                    <li>Applied consistent labeling taxonomies across thousands of content pieces, supporting audience segmentation and campaign analytics.</li>
                 </ul>
             </div>
         </div>
 
-        <div class="section">
-            <h2>Key AI & Data Project</h2>
-            <div class="project">
-                <h4>AI Data Annotation & Evaluation Initiative</h4>
-                <p>Participated in a structured AI data project, annotating and evaluating training datasets. Applied quality assurance checks to identify labeling errors, documented accuracy patterns, and contributed to refinement of annotation guidelines. Strengthened proficiency with AI review platforms and reinforced a meticulous, pattern‑oriented review process.</p>
-            </div>
-            <div class="project" style="margin-top:1rem;">
-                <h4>PLP Academy Hackathon (Portfolio Project)</h4>
-                <p>Collaborated on a data‑driven solution prototype, performing data cleaning, validation, and interpretation. Gained exposure to end‑to‑end data workflows and reinforced analytical documentation skills.</p>
+        <!-- KEY METRICS -->
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Key AI & Data Metrics</h2>
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="num" data-target="10000">0</div>
+                    <div class="label">Images Verified & Annotated</div>
+                </div>
+                <div class="metric-card">
+                    <div class="num" data-target="95">0</div>
+                    <div class="label">Quality Accuracy Rate (%)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="num" data-target="30">0</div>
+                    <div class="label">Annotation Efficiency Gain (%)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="num" data-target="5">0</div>
+                    <div class="label">AI/Data Projects Completed</div>
+                </div>
             </div>
         </div>
 
-        <div class="section">
-            <h2>Education & Credentials</h2>
-            <p><strong>B.Sc. Business Administration</strong> – University of the People (ongoing)</p>
-            <p><strong>Professional Development:</strong> AI data evaluation & annotation project experience, hackathon participant, operational reporting training, Meta Business Suite, data reporting tools.</p>
+        <!-- PROJECTS -->
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Projects & Portfolio</h2>
+            <div class="project-card">
+                <h4>📄 Document Summarizer (Python)</h4>
+                <p>Built an intelligent document summarization tool that auto-chunks large PDFs and Word files, applies adaptive summarization ratios, and outputs concise summaries in TXT, DOCX, or PDF. Features configurable rules, progress tracking, and support for files of any size. <a href="https://github.com/vinceobrian/document-summarizer" target="_blank" style="color:var(--accent);">View on GitHub →</a></p>
+            </div>
+            <div class="project-card">
+                <h4>🌐 Personal Portfolio Website</h4>
+                <p>Designed and deployed a sleek, responsive portfolio with dark mode, smooth scrolling animations, and professional styling — built with HTML, CSS, and JavaScript. <a href="https://vinceobrian.github.io/vincent-portfolio" target="_blank" style="color:var(--accent);">Live Preview →</a></p>
+            </div>
+            <div class="project-card">
+                <h4>🏆 PLP Academy Hackathon Participant</h4>
+                <p>Participated in the Power Learn Project hackathon, building portfolio websites and collaborating on data-driven solution prototypes. Gained hands-on experience with Python, HTML, CSS, and Git in a project-based learning environment.</p>
+            </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="section reveal">
+            <h2><span class="icon-dot"></span> Education & Professional Development</h2>
+            <p style="margin-bottom:0.5rem;"><strong>Bachelor of Arts – Digital Literacy, Communication & Human Behavior</strong><br><span style="color:var(--text-muted);">Remote/Part-Time Learning (Ongoing)</span></p>
+            <p style="margin-bottom:0.5rem;"><strong>PLP Academy – Software Development & Hackathon</strong><br><span style="color:var(--text-muted);">Python, HTML, CSS, Git, Portfolio Building (2025)</span></p>
+            <p><strong>Certifications:</strong> Customer Service & Coffee Sensory Training (Java House Academy 2022) · Digital Sales & Marketing Masterclass (Digital 4 Africa 2023) · Soft Skills Training (BrighterMonday 2025)</p>
         </div>
     </div>
-    <footer>© Vincent Tochi · AI & Data Portfolio</footer>
+
+    <footer>
+        © 2025 Vincent Tochi · AI & Data Operations Portfolio · 
+        <a href="https://www.linkedin.com/in/vtochi/" target="_blank">LinkedIn</a> · 
+        <a href="https://github.com/vinceobrian" target="_blank">GitHub</a>
+    </footer>
+
+    <script>
+        // Particle background
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+        class Particle {
+            constructor() { this.reset(); this.y = Math.random() * canvas.height; }
+            reset() { this.x = Math.random() * canvas.width; this.y = -10; this.size = Math.random() * 2 + 0.5; this.speed = Math.random() * 0.6 + 0.2; this.opacity = Math.random() * 0.5 + 0.1; }
+            update() { this.y += this.speed; if (this.y > canvas.height + 10) this.reset(); }
+            draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(6,182,212,${this.opacity})`; ctx.fill(); }
+        }
+        for (let i = 0; i < 80; i++) particles.push(new Particle());
+        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+        animate();
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.15 });
+        revealEls.forEach(el => observer.observe(el));
+
+        // Animated counters
+        const counters = document.querySelectorAll('.num[data-target]');
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'));
+                    const duration = 2000;
+                    const start = performance.now();
+                    function update(ts) {
+                        const elapsed = ts - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = target >= 100 ? Math.floor(target * eased).toLocaleString() : Math.round(target * eased);
+                        if (progress < 1) requestAnimationFrame(update);
+                    }
+                    requestAnimationFrame(update);
+                    countObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => countObserver.observe(c));
+    </script>
 </body>
 </html>
