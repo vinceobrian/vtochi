@@ -1,8 +1,3 @@
 {
-  "rewrites": [
-    { "source": "/ai-data", "destination": "/ai-data.html" },
-    { "source": "/operations", "destination": "/operations.html" },
-    { "source": "/marketing", "destination": "/marketing.html" },
-    { "source": "/sales", "destination": "/sales.html" }
-  ]
+  "cleanUrls": true
 }
