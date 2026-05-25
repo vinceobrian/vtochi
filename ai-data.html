@@ -76,8 +76,8 @@
         .hero h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.3rem; position: relative; }
         .hero h1 span { color: var(--accent); }
         .hero .tagline { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1rem; position: relative; }
-        .hero .contact-row { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.9rem; color: var(--text-muted); position: relative; }
-        .hero .contact-row svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 0.25rem; }
+        .hero .contact-row { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.9rem; color: var(--text-muted); position: relative; align-items: center; }
+        .hero .contact-row .icon { width: 1em; height: 1em; margin-right: 0.2rem; vertical-align: -2px; }
 
         .section {
             background: var(--glass); backdrop-filter: blur(16px);
@@ -98,7 +98,8 @@
             border-radius: 12px; padding: 1.2rem; transition: all 0.3s;
         }
         .skill-card:hover { border-color: var(--accent); background: rgba(6,182,212,0.05); transform: translateY(-3px); }
-        .skill-card h3 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--accent); font-weight: 600; }
+        .skill-card h3 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--accent); font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+        .skill-card h3 .lucide { width: 1.2em; height: 1.2em; }
         .skill-card ul { list-style: none; font-size: 0.88rem; color: var(--text-muted); }
         .skill-card li { padding: 0.2rem 0; }
         .skill-card li::before { content: "▸ "; color: var(--accent); font-size: 0.7rem; }
@@ -124,7 +125,8 @@
             background: rgba(6,182,212,0.05); border: 1px solid rgba(6,182,212,0.12);
             border-radius: 12px; padding: 1.3rem; margin-bottom: 0.8rem;
         }
-        .project-card h4 { font-weight: 600; margin-bottom: 0.3rem; }
+        .project-card h4 { font-weight: 600; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+        .project-card h4 .lucide { width: 1.1em; height: 1.1em; }
         .project-card p { font-size: 0.88rem; color: var(--text-muted); }
 
         .tag { display: inline-block; background: rgba(6,182,212,0.12); color: var(--accent); padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.78rem; margin: 0.2rem; }
@@ -134,6 +136,8 @@
 
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .lucide { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }
 
         @media (max-width: 700px) {
             .nav { padding: 0.7rem 1rem; }
@@ -157,52 +161,47 @@
         </div>
         <div class="social-links">
             <a href="https://www.linkedin.com/in/vtochi/" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.44v-8.37H5.5v8.37h2.77z"/></svg>
-                LinkedIn
+                <i data-lucide="linkedin"></i> LinkedIn
             </a>
             <a href="https://github.com/vinceobrian" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>
-                GitHub
+                <i data-lucide="github"></i> GitHub
             </a>
         </div>
     </nav>
 
     <div class="container">
-        <!-- HERO -->
         <div class="hero reveal">
             <h1>Vincent <span>Tochi</span></h1>
             <div class="tagline">AI Data Annotation Specialist · Quality Assurance Analyst · Data Reviewer</div>
             <div class="contact-row">
-                <span>📍 Banana Hill, Kiambu, Kenya</span>
-                <span>📞 +254 724 810 994</span>
-                <span>✉️ arebavincent01@gmail.com</span>
+                <span><i data-lucide="map-pin" class="icon"></i> Banana Hill, Kiambu, Kenya</span>
+                <span><i data-lucide="phone" class="icon"></i> +254 724 810 994</span>
+                <span><i data-lucide="mail" class="icon"></i> arebavincent01@gmail.com</span>
             </div>
         </div>
 
-        <!-- PROFESSIONAL SUMMARY -->
         <div class="section reveal">
             <h2><span class="icon-dot"></span> Professional Summary</h2>
             <p style="color:var(--text-muted);">Detail-oriented AI data specialist with hands-on experience in image verification, data labeling, quality assurance, and analytical review. Verified and annotated thousands of images across short-term freelance projects while maintaining high consistency and accuracy. Skilled in pattern recognition, anomaly detection, structured reporting, and adherence to complex annotation guidelines. Proven ability to work with web-based annotation tools, interpret visual and text data, and participate in continuous feedback loops for quality improvement. Complemented by operational data analysis experience at Uber and content categorization at Java House Africa.</p>
         </div>
 
-        <!-- CORE COMPETENCIES -->
         <div class="section reveal">
             <h2><span class="icon-dot"></span> Core AI & Data Competencies</h2>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <h3>🧠 Annotation & Labeling</h3>
+                    <h3><i data-lucide="brain"></i> Annotation & Labeling</h3>
                     <ul><li>Image verification & tagging</li><li>Text & visual data labeling</li><li>Bounding box annotation</li><li>Dataset curation</li></ul>
                 </div>
                 <div class="skill-card">
-                    <h3>🔍 Quality Assurance</h3>
+                    <h3><i data-lucide="search"></i> Quality Assurance</h3>
                     <ul><li>Accuracy verification</li><li>Inter-annotator agreement</li><li>Golden set benchmarking</li><li>Error detection & flagging</li></ul>
                 </div>
                 <div class="skill-card">
-                    <h3>📊 Analytical Review</h3>
+                    <h3><i data-lucide="bar-chart-3"></i> Analytical Review</h3>
                     <ul><li>Pattern recognition</li><li>Anomaly detection</li><li>Root-cause analysis</li><li>Feedback loop participation</li></ul>
                 </div>
                 <div class="skill-card">
-                    <h3>📋 Reporting & Compliance</h3>
+                    <h3><i data-lucide="clipboard-list"></i> Reporting & Compliance</h3>
                     <ul><li>Structured documentation</li><li>QC scorecards (Precision, Recall, F1)</li><li>Workflow compliance monitoring</li><li>Guideline adherence</li></ul>
                 </div>
             </div>
@@ -216,7 +215,6 @@
             </div>
         </div>
 
-        <!-- PROFESSIONAL EXPERIENCE -->
         <div class="section reveal">
             <h2><span class="icon-dot"></span> Professional Experience</h2>
 
@@ -262,50 +260,48 @@
             </div>
         </div>
 
-        <!-- KEY METRICS -->
         <div class="section reveal">
             <h2><span class="icon-dot"></span> Key AI & Data Metrics</h2>
             <div class="metrics-row">
                 <div class="metric-card">
                     <div class="num" data-target="10000">0</div>
-                    <div class="label">Images Verified & Annotated</div>
+                    <div class="label"><i data-lucide="image"></i> Images Verified & Annotated</div>
                 </div>
                 <div class="metric-card">
                     <div class="num" data-target="95">0</div>
-                    <div class="label">Quality Accuracy Rate (%)</div>
+                    <div class="label"><i data-lucide="target"></i> Quality Accuracy Rate (%)</div>
                 </div>
                 <div class="metric-card">
                     <div class="num" data-target="30">0</div>
-                    <div class="label">Annotation Efficiency Gain (%)</div>
+                    <div class="label"><i data-lucide="trending-up"></i> Annotation Efficiency Gain (%)</div>
                 </div>
                 <div class="metric-card">
                     <div class="num" data-target="5">0</div>
-                    <div class="label">AI/Data Projects Completed</div>
+                    <div class="label"><i data-lucide="folder"></i> AI/Data Projects Completed</div>
                 </div>
             </div>
         </div>
 
-        <!-- PROJECTS -->
         <div class="section reveal">
             <h2><span class="icon-dot"></span> Projects & Portfolio</h2>
             <div class="project-card">
-                <h4>📄 Document Summarizer (Python)</h4>
+                <h4><i data-lucide="file-text"></i> Document Summarizer (Python)</h4>
                 <p>Built an intelligent document summarization tool that auto-chunks large PDFs and Word files, applies adaptive summarization ratios, and outputs concise summaries in TXT, DOCX, or PDF. Features configurable rules, progress tracking, and support for files of any size. <a href="https://github.com/vinceobrian/document-summarizer" target="_blank" style="color:var(--accent);">View on GitHub →</a></p>
             </div>
             <div class="project-card">
-                <h4>🌐 Personal Portfolio Website</h4>
+                <h4><i data-lucide="globe"></i> Personal Portfolio Website</h4>
                 <p>Designed and deployed a sleek, responsive portfolio with dark mode, smooth scrolling animations, and professional styling — built with HTML, CSS, and JavaScript. <a href="https://vinceobrian.github.io/vincent-portfolio" target="_blank" style="color:var(--accent);">Live Preview →</a></p>
             </div>
             <div class="project-card">
-                <h4>🏆 PLP Academy Hackathon Participant</h4>
+                <h4><i data-lucide="trophy"></i> PLP Academy Hackathon Participant</h4>
                 <p>Participated in the Power Learn Project hackathon, building portfolio websites and collaborating on data-driven solution prototypes. Gained hands-on experience with Python, HTML, CSS, and Git in a project-based learning environment.</p>
             </div>
         </div>
 
-        <!-- EDUCATION -->
         <div class="section reveal">
             <h2><span class="icon-dot"></span> Education & Professional Development</h2>
-            <p style="margin-bottom:0.5rem;"><strong>Bachelor of Arts – Digital Literacy, Communication & Human Behavior</strong><br><span style="color:var(--text-muted);">Remote/Part-Time Learning (Ongoing)</span></p>
+            <p style="margin-bottom:0.5rem;"><strong>Bachelor of Science in Business Administration</strong><br><span style="color:var(--text-muted);">University of the People (Ongoing)</span></p>
+            <p style="margin-bottom:0.5rem;"><strong>Bachelor of Arts (Uncompleted)</strong><br><span style="color:var(--text-muted);">Mount Kenya University</span></p>
             <p style="margin-bottom:0.5rem;"><strong>PLP Academy – Software Development & Hackathon</strong><br><span style="color:var(--text-muted);">Python, HTML, CSS, Git, Portfolio Building (2025)</span></p>
             <p><strong>Certifications:</strong> Customer Service & Coffee Sensory Training (Java House Academy 2022) · Digital Sales & Marketing Masterclass (Digital 4 Africa 2023) · Soft Skills Training (BrighterMonday 2025)</p>
         </div>
@@ -317,7 +313,9 @@
         <a href="https://github.com/vinceobrian" target="_blank">GitHub</a>
     </footer>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
+        lucide.createIcons();
         // Particle background
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
