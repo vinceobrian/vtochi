@@ -4,58 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vincent Tochi | Multi‑Track Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2306b6d4'/%3E%3Cstop offset='100%25' style='stop-color:%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='%23111'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='55' font-weight='bold' fill='url(%23g)' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css">
     <style>
-        :root {
-            --bg: #06060e;
-            --glass: rgba(20, 25, 45, 0.55);
-            --text: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border: rgba(255,255,255,0.06);
-            --radius: 16px;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
-        }
-        canvas#particles { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
-        .container {
-            max-width: 1100px;
-            margin: 2rem;
-            position: relative;
-            z-index: 1;
-            text-align: center;
-        }
-
-        /* Header */
-        .header {
-            margin-bottom: 3rem;
-        }
-        .header h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            margin-bottom: 0.4rem;
-            line-height: 1.2;
-        }
-        .header h1 .gradient-text {
-            background: linear-gradient(135deg, #06b6d4, #10b981, #f43f5e, #8b5cf6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .header .subtitle {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        /* Track Cards Grid */
+        /* Landing page specific overrides */
+        .hero { text-align: center; }
         .tracks {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -66,69 +19,38 @@
             background: var(--glass);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(255,255,255,0.06);
             border-radius: var(--radius);
             padding: 2rem 1.6rem;
             text-decoration: none;
             color: inherit;
             text-align: left;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s;
-            position: relative;
-            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         .track-card:hover {
             transform: translateY(-6px);
             box-shadow: 0 12px 32px rgba(0,0,0,0.4);
-            border-color: rgba(255,255,255,0.15);
         }
         .track-card .icon-wrapper {
-            width: 48px;
-            height: 48px;
+            width: 48px; height: 48px;
             border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             margin-bottom: 1.2rem;
             background: rgba(255,255,255,0.04);
-            transition: background 0.2s;
         }
         .track-card:nth-child(1) .icon-wrapper { color: #06b6d4; }
         .track-card:nth-child(2) .icon-wrapper { color: #10b981; }
         .track-card:nth-child(3) .icon-wrapper { color: #f43f5e; }
         .track-card:nth-child(4) .icon-wrapper { color: #8b5cf6; }
-        .track-card .icon-wrapper .lucide {
-            width: 1.8rem;
-            height: 1.8rem;
-        }
-        .track-card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-        .track-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-        .track-card .accent-line {
-            height: 3px;
-            width: 40px;
-            margin-top: 1.2rem;
-            border-radius: 2px;
-        }
+        .track-card .icon-wrapper .lucide { width: 1.8rem; height: 1.8rem; }
+        .track-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .track-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+        .track-card .accent-line { height: 3px; width: 40px; margin-top: 1.2rem; border-radius: 2px; }
         .track-card:nth-child(1) .accent-line { background: #06b6d4; }
         .track-card:nth-child(2) .accent-line { background: #10b981; }
         .track-card:nth-child(3) .accent-line { background: #f43f5e; }
         .track-card:nth-child(4) .accent-line { background: #8b5cf6; }
-
-        /* Social links */
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 1rem;
-            flex-wrap: wrap;
-        }
+        .social-links { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
         .social-links a {
             color: var(--text-muted);
             text-decoration: none;
@@ -142,170 +64,77 @@
             font-size: 0.9rem;
             font-weight: 500;
         }
-        .social-links a:hover {
-            color: #fff;
-            border-color: rgba(255,255,255,0.4);
-            background: rgba(255,255,255,0.05);
-        }
-        .social-links a .lucide {
-            width: 1.1rem;
-            height: 1.1rem;
-        }
-
-        footer {
-            margin-top: 3rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            opacity: 0.8;
-        }
-
-        /* Reveal animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (max-width: 600px) {
-            .container { margin: 1.5rem; }
-            .header h1 { font-size: 2rem; }
-            .tracks { grid-template-columns: 1fr; }
-        }
+        .social-links a:hover { color: var(--text); border-color: #fff; background: rgba(255,255,255,0.05); }
+        footer { margin-top: 3rem; }
     </style>
 </head>
 <body>
     <canvas id="particles"></canvas>
     <div class="container">
-        <!-- Header -->
-        <div class="header reveal">
-            <h1>Vincent <span class="gradient-text">Tochi</span></h1>
-            <p class="subtitle">Multi‑sector professional — select a track to view my portfolio</p>
+        <div class="hero reveal">
+            <h1>Vincent <span>Tochi</span></h1>
+            <p class="tagline">Multi‑sector professional — select a track to view my portfolio</p>
         </div>
-
-        <!-- Track Cards -->
         <div class="tracks reveal">
             <a href="ai-data.html" class="track-card">
-                <div class="icon-wrapper">
-                    <i data-lucide="brain"></i>
-                </div>
+                <div class="icon-wrapper"><i data-lucide="brain"></i></div>
                 <h3>AI & Data</h3>
                 <p>Annotation, quality assurance, analytical review, pattern recognition, reporting.</p>
                 <div class="accent-line"></div>
             </a>
             <a href="operations.html" class="track-card">
-                <div class="icon-wrapper">
-                    <i data-lucide="cog"></i>
-                </div>
+                <div class="icon-wrapper"><i data-lucide="cog"></i></div>
                 <h3>Operations</h3>
                 <p>Workflow optimization, KPI reporting, cross‑functional coordination, escalation handling.</p>
                 <div class="accent-line"></div>
             </a>
             <a href="marketing.html" class="track-card">
-                <div class="icon-wrapper">
-                    <i data-lucide="megaphone"></i>
-                </div>
+                <div class="icon-wrapper"><i data-lucide="megaphone"></i></div>
                 <h3>Marketing</h3>
                 <p>Campaign execution, paid ads, audience growth, social media analytics, engagement.</p>
                 <div class="accent-line"></div>
             </a>
             <a href="sales.html" class="track-card">
-                <div class="icon-wrapper">
-                    <i data-lucide="handshake"></i>
-                </div>
+                <div class="icon-wrapper"><i data-lucide="handshake"></i></div>
                 <h3>Sales</h3>
                 <p>Consultative selling, pipeline management, lead generation, closing support.</p>
                 <div class="accent-line"></div>
             </a>
         </div>
-
-        <!-- Social Links -->
         <div class="social-links reveal">
-            <a href="https://www.linkedin.com/in/vtochi/" target="_blank">
-                <i data-lucide="linkedin"></i> LinkedIn
-            </a>
-            <a href="https://github.com/vinceobrian" target="_blank">
-                <i data-lucide="github"></i> GitHub
-            </a>
+            <a href="https://www.linkedin.com/in/vtochi/" target="_blank"><i data-lucide="linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/vinceobrian" target="_blank"><i data-lucide="github"></i> GitHub</a>
         </div>
-
-        <footer class="reveal">
-            © 2025 Vincent Tochi · All Rights Reserved
-        </footer>
+        <footer class="reveal">© 2025 Vincent Tochi · All Rights Reserved</footer>
     </div>
 
-    <!-- Lucide Icons & Animations -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-        // Initialize Lucide icons
         lucide.createIcons();
-
-        // Particle background (matching the track pages)
+        // Particles (same logic, reads --particle-color from root)
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         let particles = [];
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resize();
-        window.addEventListener('resize', resize);
-
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
         class Particle {
-            constructor() {
-                this.reset();
-                this.y = Math.random() * canvas.height;
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = -10;
-                this.size = Math.random() * 2 + 0.5;
-                this.speed = Math.random() * 0.6 + 0.2;
-                this.opacity = Math.random() * 0.6 + 0.15;
-            }
-            update() {
-                this.y += this.speed;
-                if (this.y > canvas.height + 10) {
-                    this.reset();
-                }
-            }
+            constructor() { this.reset(); this.y = Math.random() * canvas.height; }
+            reset() { this.x = Math.random() * canvas.width; this.y = -10; this.size = Math.random() * 2 + 0.5; this.speed = Math.random() * 0.6 + 0.2; this.opacity = Math.random() * 0.6 + 0.15; }
+            update() { this.y += this.speed; if (this.y > canvas.height + 10) this.reset(); }
             draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                const color = getComputedStyle(document.documentElement).getPropertyValue('--particle-color').trim();
+                ctx.fillStyle = `rgba(${color}, ${this.opacity})`;
                 ctx.fill();
             }
         }
-
-        for (let i = 0; i < 90; i++) {
-            particles.push(new Particle());
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animate);
-        }
+        for (let i = 0; i < 90; i++) particles.push(new Particle());
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
         animate();
-
-        // Scroll‑reveal animations
-        const revealElements = document.querySelectorAll('.reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.15 });
-
-        revealElements.forEach(el => observer.observe(el));
+        // Reveal animations
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.15 });
+        revealEls.forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
